@@ -141,7 +141,7 @@
 
   background: linear-gradient(
     90deg,
-    #0CD6B1,
+    #13d2a5,
     #10B981,
     #22C55E
   );
@@ -202,13 +202,43 @@
       border: none;
       margin-top: 20px;
     }
-
+/* 
     .btn-primary { background: var(--sky); color: #020b16; }
     .btn-primary:hover {
       background: #1eb594;
       
-    }
+    } */
 
+    .btn-primary {
+  background: linear-gradient(135deg, #000000 0%, #050f1b 100%);
+  color: var(--sky);
+  border: 1px solid var(--sky);
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(2, 11, 22, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+              background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: #1eb594;
+  color: #020b16;
+  border-color: #1eb594;
+ 
+}
+
+.btn-primary:active {
+  transform: translateY(1);
+  
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 1px;
+}
     .btn-primary i{
     font-size:16px;
     margin-right:1px;
@@ -441,13 +471,12 @@
     rgba(18, 95, 64, 0.292)
   );
 
-  border: 1px solid rgba(85, 227, 199, 0.15);
-  border-left: 2px solid rgba(85, 227, 185, 0.8);
+  border: 2px solid rgba(9, 152, 234, 0.158);
+  /* border-left: 2px solid rgba(85, 227, 185, 0.8); */
 
-  border-radius: 10px;
-
+  border-radius: 8px;
   padding: 28px 24px;
-  margin-bottom: 10px;
+  margin-bottom: 7px;
 
   overflow: hidden;
 
@@ -468,31 +497,8 @@
 }
 
 
-/* Decorative glow */
-/* .edu::before {
-  content: "";
-  position: absolute;
-
-  width: 180px;
-  height: 180px;
-
-  top: -90px;
-  right: -90px;
-
-  background: rgba(78, 201, 162, 0.12);
-
-  border-radius: 50%;
-
-  filter: blur(40px);
-
-  pointer-events: none;
-
-  transition: 0.4s ease;
-} */
-
-
 /* Bottom accent line */
-.edu::after {
+/* .edu::after {
   content: "";
 
   position: absolute;
@@ -512,19 +518,19 @@
   );
 
   transition: width 0.4s ease;
-}
+} */
 
 
 /* Hover Effect */
-.edu:hover {
+/* .edu:hover {
   transform: translateY(-5px) scale(1.05);
 
   border-color: rgba(85, 227, 185, 0.5);
 
  
-}
+} */
 
-
+/* 
 .edu:hover::after {
   width: 100%;
 }
@@ -532,7 +538,7 @@
 
 .edu:hover::before {
   background: rgba(85, 227, 185, 0.2);
-}
+} */
 
 
 /* Paragraph */
@@ -540,7 +546,7 @@
   color: var(--dim);
   font-size: 15px;
   line-height: 1.7;
-  margin: 5px 0 10px;
+  margin: 2px 0 2px;
   position: relative;
   z-index: 1;
 }
@@ -558,7 +564,7 @@
 
   border: 1px solid rgba(56, 191, 248, 0.22);
 
-  color: rgb(32, 32, 155);
+  color: rgb(101, 138, 232);
 
   padding: 8px 18px;
 
@@ -584,13 +590,13 @@
   color: #3260a9;
 }
 
-.edu:hover .y-tag {
+/* .edu:hover .y-tag {
   transform: scale(1.05);
 
   background: rgba(56, 191, 248, 0.12);
 
   border-color: rgb(74, 76, 101);
-}
+} */
 
 
 .skills-grid {
