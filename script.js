@@ -1,5 +1,7 @@
 
   /* Navigation pages js code */
+
+  
 document.querySelectorAll('.nav-links a').forEach(link => {
   link.addEventListener('click', function() {
     document.querySelectorAll('.nav-links a').forEach(a => {

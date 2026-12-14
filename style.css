@@ -229,7 +229,7 @@ nav {
 .btn-primary:hover {
   background: var(--sky-hover);
   color: #ffffff;
-  border-color: var(--sky-hover);
+  border-color: var(--sky);
 }
 
 .btn-primary:active {
@@ -252,7 +252,6 @@ nav {
 }
 .btn-outline:hover {
   color: var(--sky);
-  border-color: var(--sky);
   background: rgba(108, 44, 245, 0);
 }
 
@@ -551,10 +550,6 @@ opacity: 0;
 transform: translateY(40px);
 transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 will-change: opacity, transform;
-}
-
-.skill-card:hover {
-border-color: rgba(139, 92, 246, 0.6);
 }
 
 /* --- Active State (Triggered when scrolled into view) --- */
@@ -888,7 +883,7 @@ color: #108ff0;
 /* ---------> Form Box Section <--------- */
 .cform-box {
   background: transparent;
-  border: 1px solid rgba(139, 92, 246, 0.25);
+  border: 1px solid rgba(138, 92, 246, 0.126);
    backdrop-filter: blur(50px);
   -webkit-backdrop-filter: blur(30px);
   border-radius: 20px;
@@ -930,7 +925,7 @@ color: #108ff0;
 .fg textarea:focus,
 .fg select:focus {
   border-color: var(--sky);
-  box-shadow: 0 0 0 3px rgba(109, 44, 245, 0.22);
+  box-shadow: 0 0 0 2px rgba(109, 44, 245, 0.22);
 }
 .fg select option { background: var(--bg2); }
 .fg textarea {
