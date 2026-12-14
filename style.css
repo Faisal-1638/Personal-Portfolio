@@ -971,352 +971,218 @@ animation: pulse 2s infinite;
 100% { transform: scale(1);   opacity: 1;   }
 }
 
-/* --------------> RESPONSIVE Section / Mobile view <------------- */
+/* --------------> RESPONSIVE Section/Mobile view handle <------------- */
 
-/* Safety net: nothing should ever scroll sideways */
-html,
-body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-img,
-svg,
-video {
-  max-width: 100%;
-  height: auto;
-}
-
-/* ===================== TABLET  (<= 900px) ===================== */
-@media (max-width: 900px) {
-
-  .skills-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-  }
-
-  /* Extras: 2 columns on tablet */
-  .extras-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-    margin: 20px 0;
-    padding: 0 20px;
-  }
-
-  /* Projects: 2 columns on tablet */
-  .projects-grid,
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-  }
-}
-
-/* ===================== MOBILE  (<= 780px) ===================== */
 @media (max-width: 780px) {
 
-  /* ---------- Navbar ---------- */
-  nav {
+/* Mobile Menu */
+.nav-links {
+position: static;
+width: auto;
+height: auto;
+background: transparent;
+flex-direction: row;
+padding: 0;
+gap: 3px;
+border-left: none;
+right: auto;
+display: flex;
+flex-wrap: nowrap;
+}
+
+.nav-links.active {
+right: 0;
+}
+
+.nav-links a {
+font-size: 12px;
+padding: 5px 7px;
+}
+
+.menu-btn {
+display: none;
+}
+
+
+nav {
     flex-direction: column;
     align-items: center;
     gap: 15px;
-  }
+}
 
-  .logo {
-    font-size: 17px;
+.logo {
     margin-bottom: 2px;
-  }
+}
 
-  .menu-btn {
-    display: none;
-  }
-
-  .navbox {
-    width: fit-content;
-    max-width: 100%;
+.navbox {
+    width:fit-content;
     justify-content: center;
-  }
+}
 
-  /* merged: one .nav-links rule instead of two */
-  .nav-links {
-    position: static;
-    right: auto;
-    width: auto;
-    height: auto;
-    padding: 0;
-    gap: 3px;
-    background: transparent;
-    border-left: none;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
+.nav-links {
     justify-content: center;
-  }
-
-  .nav-links a {
-    font-size: 12px;
-    padding: 5px 7px;
-  }
-
-  /* ---------- Hero ---------- */
-  .hero {
-    background-position: center center;
-    background-size: cover;
-    min-height: 100vh;
-    min-height: 100svh;          /* fixes the mobile browser address-bar jump */
-    padding-inline: 16px;
-  }
-
-  .hero-content h1 {
-    font-size: 38px;
-    line-height: 1.15;
-  }
-
-  .hero-content p {
-    font-size: 16px;
-    line-height: 1.7;
-  }
-
-  .s-row {
-    gap: 40px;
-    margin-top: 70px;
-  }
-
-  .s-btn {
-    width: 38px;
-    height: 38px;
-  }
-
-  .s-btn svg {
-    width: 15px;
-    height: 15px;
-  }
-
-  /* ---------- Buttons ---------- */
-  .btn {
-    padding: 12px 25px;
-    border-radius: 12px;
-    font-size: 13px;
-    text-align: center;
-  }
-
-  /* ---------- Skills / social ---------- */
-  .skill-tag {
-    padding: 5px 14px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 400;
-  }
-
-  .social-row {
-    gap: 15px;
     flex-wrap: wrap;
-    justify-content: center;
-  }
+}
 
-  /* ---------- Projects ---------- */
-  .projects-grid,
-  .project-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 0 16px;
-  }
+/* Hero */
+.hero{
+background-position: center center;
+background-size: cover;
+min-height: 100vh;
+}
+.hero-content h1 {
+font-size: 38px;
+}
 
-  .project-card {
-    width: 100%;
-    max-width: 100%;
-    padding: 18px;
-    box-sizing: border-box;
-  }
+.hero-content p {
+font-size: 16px;
+line-height: 1.7;
+}
 
-  .project-card img {
-    width: 100%;
-    border-radius: 10px;
-  }
+.s-row {
+gap: 40px;
+margin-top: 70px;
+}
 
-  .project-card h3 {
-    font-size: 18px;
-  }
+.s-btn {
+width: 38px;
+height: 38px;
+}
 
-  .project-card p {
-    font-size: 14px;
-    line-height: 1.6;
-  }
+.s-btn svg {
+width: 15px;
+height: 15px;
+}
 
-  /* Project card buttons: wrap and share the row evenly */
-  .project-btns,
-  .project-links,
-  .project-buttons,
-  .project-card .btns {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
-  }
+/* Buttons */
+.btn {
+padding: 12px 25px;
+border-radius: 12px;
+font-size: 13px;
+}
 
-  .project-btns a,
-  .project-btns .btn,
-  .project-links a,
-  .project-links .btn,
-  .project-buttons a,
-  .project-buttons .btn,
-  .project-card .btns a,
-  .project-card .btns .btn {
-    flex: 1 1 130px;             /* two per row when they fit, otherwise stack */
-    min-width: 0;
-    padding: 11px 14px;
-    font-size: 13px;
-    border-radius: 10px;
-    text-align: center;
-    white-space: nowrap;
-    box-sizing: border-box;
-  }
+/* Logo */
+.logo {
+font-size: 17px;
+}
 
-  /* ---------- About / Contact ---------- */
+ .skill-tag{
+      padding: 5px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .social-row{
+      gap: 15px;
+    }
+
+/* contact  */
   .about-grid {
-    grid-template-columns: 1fr;
-  }
+      grid-template-columns: 1fr;
+    }
 
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
 
+        /* Form */
   .frow {
     flex-direction: column;
     gap: 0;
   }
-
-  /* inputs at 16px stop iOS Safari from zooming in on focus */
-  input,
-  textarea,
-  select {
-    font-size: 16px;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  /* ---------- Education (was a separate 768px query) ---------- */
-  .education-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .edu {
-    padding: 24px 20px;
-  }
 }
 
-/* ===================== SMALL PHONES (<= 600px) ===================== */
 @media (max-width: 600px) {
 
-  .message-btn {
+.message-btn {
     right: 16px;
     bottom: 16px;
+
     width: 40px;
     height: 30px;
-  }
+}
 
-  .message-btn i {
+.message-btn i {
     left: 50%;
     top: 50%;
+
     font-size: 16px;
+
     transform: translate(-50%, -50%);
-  }
+}
 
-  .message-btn:hover {
+.message-btn:hover {
     width: 125px;
-  }
+}
 
-  .message-btn:hover i {
+.message-btn:hover i {
     left: 18px;
-    transform: translateY(-50%);
-  }
 
-  .message-btn span {
+    transform: translateY(-50%);
+}
+
+.message-btn span {
     left: 43px;
     font-size: 12px;
-  }
+}
 }
 
-/* ===================== PHONES (<= 480px) ===================== */
-@media (max-width: 480px) {
+@media (max-width:480px){
 
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-  }
+.skills-grid{
 
-  .skill-card {
-    height: 120px;
-    padding: 10px;
-  }
+    grid-template-columns:repeat(2,1fr);
 
-  .skill-card i {
-    font-size: 36px;
-    margin-bottom: 12px;
-  }
+    gap:15px;
 
-  .skill-card h3 {
-    font-size: 16px;
-  }
-
-  /* Extras: single column.
-     Side spacing is now padding (not margin) so cards never touch the screen edge
-     or overflow it. */
-  .extras-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    margin: 20px 0;
-    padding: 0 15px;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .extras-grid > * {
-    min-width: 0;                /* lets long text wrap instead of stretching the card */
-    width: 100%;
-    box-sizing: border-box;
-    overflow-wrap: anywhere;
-  }
-
-  /* Project buttons: stack full width on the smallest screens */
-  .project-btns a,
-  .project-btns .btn,
-  .project-links a,
-  .project-links .btn,
-  .project-buttons a,
-  .project-buttons .btn,
-  .project-card .btns a,
-  .project-card .btns .btn {
-    flex: 1 1 100%;
-  }
 }
 
-/* ===================== VERY SMALL (<= 360px) ===================== */
-@media (max-width: 360px) {
+.skill-card{
 
-  .hero-content h1 {
-    font-size: 30px;
-  }
+    height:120px;
+    padding:10px;
 
-  .hero-content p {
-    font-size: 15px;
-  }
-
-  .nav-links a {
-    font-size: 11px;
-    padding: 4px 6px;
-  }
-
-  .s-row {
-    gap: 28px;
-  }
 }
 
-/* ===================== ACCESSIBILITY ===================== */
-/* Moved out of the 768px query: it should apply on every screen size */
+.skill-card i{
+
+    font-size:36px;
+    margin-bottom:12px;
+
+}
+
+.skill-card h3{
+
+    font-size:16px;
+
+}
+
+ .extras-grid{
+
+    grid-template-columns:1fr;
+
+    gap:20px;
+
+    margin:20px 15px;
+
+}
+
+
+}
+
+@media (max-width: 768px) {
+.education-grid {
+grid-template-columns: 1fr;
+gap: 20px;
+}
+
+.edu {
+padding: 24px 20px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;       /* respects visitors who turn off animations */
-  }
+  html { scroll-behavior: auto; }   /* respects visitors who turn off animations */
+}
 }
