@@ -1,7 +1,6 @@
 html{
     scrollbar-color:#6c2cf584 #1a1a20;
     scrollbar-width: thin;
-    scroll-padding-top: 80px; 
     scroll-behavior: smooth;
 }
 
@@ -325,7 +324,7 @@ justify-content: center;
 border-radius: 50px;
 
 background: rgba(108, 44, 245, 0);
-border: 1px solid rgba(139, 92, 246, 0.45);
+border: 1px solid rgba(138, 92, 246, 0.293);
 
 color: #c9a8ff;
 text-decoration: none;
@@ -368,7 +367,7 @@ transition: all 0.35s ease;
 /* Hover */
 .message-btn:hover {
 width: 145px;
-background: var(--sky);
+background: var(--sky-hover);
 color: #ffffff;
 }
 
@@ -598,10 +597,10 @@ gap:20px;
   overflow: hidden;
   transition: transform 0.32s, box-shadow 0.32s, border-color 0.32s;
 }
-
+/* 
 .card:hover{
   border-color: rgba(139, 92, 246, 0.6);
-}
+} */
 .card img {
   width: 100%;
   height: 200px;
@@ -644,31 +643,21 @@ transform: scale(1.05);
   gap: 10px;
 }
 
-
-.extras-grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-gap:20px;
-margin:45px 45px 45px;
+.extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 28px;
+  padding: 0 28px;         
+  max-width: 1200px;       
+  margin: 0 auto;          
 }
 
-.extra-card{
-
-background:transparent;
-
-border:1px solid rgba(255,255,255,.08);
-
-border-radius:20px;
-margin: 30px;
-padding:25px 20px;
-
-transition:.35s;
-
-}
-
-.extra-card:hover{
-
-border-color:rgba(139, 92, 246, 0.6);
+.extra-card {
+  background: transparent;
+  border: 1px solid rgba(138, 92, 246, 0.148);
+  border-radius: 20px;
+  padding: 25px 20px;
+  transition: .35s;
 }
 
 .icon{
@@ -751,11 +740,6 @@ font-weight:600;
 
 }
 
-.extra-card a:hover{ /* pseudo-class */
-
-text-decoration:underline;
-
-}
 
 /* --------------> CONTACT Section<--------------- */
 .contact-grid {
@@ -817,7 +801,7 @@ color: #EA4335;
 
 /* Location */
 .c-ico.location {
-color: #4285F4;
+color: #b50a0a;
 }
 
 .c-lbl{
@@ -925,7 +909,7 @@ color: #108ff0;
 .fg textarea:focus,
 .fg select:focus {
   border-color: var(--sky);
-  box-shadow: 0 0 0 2px rgba(109, 44, 245, 0.22);
+  box-shadow: 0 0 0 1px rgba(109, 44, 245, 0.22);
 }
 .fg select option { background: var(--bg2); }
 .fg textarea {
