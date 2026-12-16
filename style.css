@@ -340,15 +340,14 @@ nav {
   overflow: hidden;
   z-index: 1000;
 
-  /* springy easing */
+  /* smooth, slower expand */
   transition:
-    width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background 0.3s ease,
-    color 0.3s ease,
-    box-shadow 0.3s ease,
-    transform 0.2s ease;
+    width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.6s ease,
+    color 0.6s ease,
+    box-shadow 0.6s ease,
+    transform 0.3s ease;
 
-  /* idle pulse ring */
   animation: btn-pulse 2.8s ease-out infinite;
 }
 
@@ -377,7 +376,7 @@ nav {
   font-size: 25px;
   line-height: 1;
 
-  transition: left 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: left 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   animation: icon-wiggle 5s ease-in-out infinite;
 }
 
@@ -390,9 +389,9 @@ nav {
 
   transform: translateX(12px);
   transition:
-    max-width 0.5s ease,
-    opacity 0.3s ease 0.1s,
-    transform 0.4s ease 0.1s;
+    max-width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s ease 0.25s,
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
 }
 
 /* Hover */
@@ -400,7 +399,7 @@ nav {
   width: 145px;
   background: var(--sky-hover, rgba(115, 71, 218, 0.85));
   color: #fff;
-  animation: none; /* stop pulse while hovering */
+  animation: none;
 }
 
 .message-btn:hover i {
@@ -415,7 +414,7 @@ nav {
 }
 
 .message-btn:hover::after {
-  animation: shimmer 0.9s ease;
+  animation: shimmer 1.2s ease;
 }
 
 /* Press feedback */
@@ -441,12 +440,12 @@ nav {
   to { transform: translateX(120%); }
 }
 
-/* Accessibility: respect reduced-motion settings */
 @media (prefers-reduced-motion: reduce) {
   .message-btn,
   .message-btn i,
   .message-btn:hover::after {
     animation: none;
+    transition-duration: 0.01ms;
   }
 }
 
@@ -657,7 +656,7 @@ gap:20px;
 
 .projects-grid {
   display:grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 28px;
 }
 
@@ -674,13 +673,13 @@ gap:20px;
 } */
 .card img {
   width: 100%;
-  height: 200px;
+  height: auto;
+  aspect-ratio: 16 / 10;   /* scales with card width instead of a fixed 200px */
   object-fit: cover;
   display: block;
   border-radius: 6px;
   transition: transform 0.3s ease;
 }
-
 .card img:hover {
 transform: scale(1.05);
 }
@@ -711,6 +710,8 @@ transform: scale(1.05);
 }
 .card-actions {
   display: flex;
+  flex-wrap: wrap;          /* buttons drop to the next line instead of squeezing */
+  align-items: flex-start;  /* buttons keep their own height, no stretching */
   gap: 10px;
 }
 
@@ -718,19 +719,76 @@ transform: scale(1.05);
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
   overflow: hidden;
 }
 
+
 .icon-fly-btn i {
   font-size: 1.2em;
+  line-height: 1;
+  flex-shrink: 0;
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+/* .icon-fly-btn i {
+  font-size: 1.2em;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+} */
 
 /* Option 1: simple nudge to the top-right */
 .icon-fly-btn:hover i {
   transform: translate(3px, -3px);
 }
 
+@media (hover: hover) {
+  .card img:hover {
+    transform: scale(1.05);
+  }
+
+  .icon-fly-btn:hover i {
+    transform: translate(3px, -3px);
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .projects-grid {
+    gap: 20px;
+  }
+
+  .card-body {
+    padding: 22px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .projects-grid {
+    grid-template-columns: 1fr;   /* one card per row */
+    gap: 18px;
+  }
+
+  .card {
+    border-radius: 16px;
+  }
+
+  .card-body {
+    padding: 18px;
+  }
+
+  .card-body h3 {
+    font-size: 18px;
+  }
+
+  .card-body p {
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+
+  .card-actions {
+    gap: 8px;
+  }
+}
 
 .extras-grid {
   display: grid;
@@ -1159,6 +1217,8 @@ font-size: 17px;
       grid-template-columns: 1fr;
       gap: 32px;
     }
+
+
 
         /* Form */
   .frow {
