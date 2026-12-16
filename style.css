@@ -196,7 +196,7 @@ nav {
 /* ══ BUTTONS ══ */
 .btn {
   padding: 14px 28px;
-  border-radius: 10px;
+  border-radius: 11px;
   font-size: 15px;
   font-weight: 600;
   font-family: 'Poppins', sans-serif;
@@ -216,7 +216,6 @@ nav {
   color: #ffffff;
   border: 1px solid var(--sky);
   padding: 0.75rem 1.75rem;
-  border-radius: 999px;
   font-weight: 600;
   letter-spacing: 0.03em;
   cursor: pointer;
@@ -231,19 +230,24 @@ nav {
   border-color: var(--sky);
 }
 
-.btn-primary:active {
-  transform: translateY(1px);
+/* .btn-primary:active {
+  transform: translateY(2px);
 }
 
 .btn-primary:focus-visible {
   outline: 2px solid var(--sky-hover);
   outline-offset: 2px;
-}
-.btn-primary i{
-  font-size:16px;
-  margin-right:1px;
+} */
+.btn-primary i {
+  font-size: 16px;
+  margin-right: 1px;
+  display: inline-block; /* needed so transform works on the icon */
+  transition: transform 0.3s ease;
 }
 
+.btn-primary:hover i {
+  transform: translateY(4px);
+}
 .btn-outline {
   background: rgba(108, 44, 245, 0);
   color: var(--white);
