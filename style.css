@@ -382,7 +382,11 @@ nav {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-
+  display: block;
+  width: 1em;
+  height: 1em;
+  text-align: center;
+  flex-shrink: 0;
   font-size: 25px;
   line-height: 1;
 
@@ -1237,39 +1241,42 @@ font-size: 17px;
   }
 }
 
+
 @media (max-width: 600px) {
 
-.message-btn {
+  .message-btn {
     right: 16px;
     bottom: 16px;
 
     width: 40px;
     height: 30px;
-}
+  }
 
-.message-btn i {
+  .message-btn i {
+    position: absolute;
+
     left: 50%;
     top: 50%;
 
     font-size: 16px;
+    line-height: 1;
 
     transform: translate(-50%, -50%);
-}
+  }
 
-.message-btn:hover {
+  .message-btn:hover {
     width: 125px;
-}
+  }
 
-.message-btn:hover i {
+  .message-btn:hover i {
     left: 18px;
+    transform: translate(-50%, -50%);
+  }
 
-    transform: translateY(-50%);
-}
-
-.message-btn span {
-    left: 43px;
+  .message-btn span {
+    margin-left: 25px;
     font-size: 12px;
-}
+  }
 }
 
 @media (max-width:480px){
