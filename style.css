@@ -78,15 +78,21 @@ nav {
   color: transparent;
 }
 
-.logo-dot
-{
-  color: #b25cf0;
+.logo-dot {
+  color: #c084fc;
   margin: 0 2px;
 }
-
-.logo-dev
-{
-  color: #ffffff;
+.logo-dev {
+  background: linear-gradient(180deg, #ffffff, #cfc6e8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.logo-mark {
+    height: 28px;
+    width: auto;
+    display: block;
 }
 .nav-links {
   display: flex;
